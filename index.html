@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://drive.google.com https://*.googleusercontent.com; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>FlowGuard | Community Water &amp; Flood Watch</title>
+<link rel="icon" href="assets/flowguard-logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><a class="brand" href="#top"><img class="logo" src="assets/flowguard-logo.png" alt="FlowGuard Logo"><span><b class="word">FLOW<i>GUARD</i></b><small>Community Water &amp; Flood Watch</small></span></a>
+<nav><a href="#report">Report</a><a href="#map-sec">Map</a><a href="#tanker">Tanker</a><button id="theme" type="button" aria-label="Toggle dark mode">Theme</button></nav></header>
+<main id="top">
+<section class="hero"><div><h1>FlowGuard: see a leak or flood? Put it on the map.</h1><p>Community Water &amp; Flood Watch for Karachi. Report a problem, follow the repair, or join the tanker queue.</p></div>
+<img class="logo big" src="assets/flowguard-logo.png" alt="FlowGuard Logo"></section>
+<section id="map-sec"><h2>Live status map</h2>
+<div class="row"><select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option><option>New</option><option>In Progress</option><option>Fixed</option></select>
+<select id="fUrgency" aria-label="Filter by urgency"><option value="">All urgency levels</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+<button id="refresh" type="button">Refresh</button></div>
+<p class="hint">Tap the map to drop a pin for your report or tanker request.</p>
+<div id="map" role="region" aria-label="Map of reports"></div><div id="list" class="grid" aria-live="polite"></div></section>
+<div class="two">
+<form id="report" class="card"><h2>Report a problem</h2>
+<label>Photo<input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label><img id="preview" alt="Photo preview" hidden>
+<label>Issue<select name="type"><option>Pipe Leak</option><option>Flooded Street</option><option>Sewage Overflow</option><option>Broken Valve</option></select></label>
+<label>Description<textarea name="description" maxlength="300" required></textarea></label>
+<label>Area or contact name (optional, public)<input name="area" maxlength="60"></label>
+<button type="button" class="gps">Use my location</button><output class="loc">No location yet</output>
+<input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="primary">Send report</button></form>
+<form id="tanker" class="card"><h2>Request a water tanker</h2>
+<label>Name<input name="name" maxlength="40" required></label>
+<label>Area / address (public)<input name="area" maxlength="100" required></label>
+<label>Tanker size<select name="size"><option>1000 gallons</option><option>2000 gallons</option><option>3000 gallons</option><option>5000 gallons</option></select></label>
+<label>Phone (optional, shown masked)<input name="phone" inputmode="tel" maxlength="15"></label>
+<label>Notes<textarea name="notes" maxlength="200"></textarea></label>
+<button type="button" class="gps">Use my location</button><output class="loc">No location yet</output>
+<input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="primary">Join the queue</button></form></div>
+<section><h2>Tanker queue</h2><p id="mine" class="card" hidden></p><input id="search" type="search" placeholder="Search by area, name or ID" aria-label="Search queue">
+<div class="scroll"><table><thead><tr><th>#</th><th>ID</th><th>Name</th><th>Area</th><th>Size</th><th>Phone</th><th>Status</th></tr></thead><tbody id="queue"></tbody></table></div></section>
+<details class="card"><summary>Admin status update</summary><form id="admin">
+<label>Report or tanker ID<input name="id" required></label>
+<label>New status<select name="status"><option>New</option><option>In Progress</option><option>Fixed</option><option>Waiting</option><option>Dispatched</option><option>Delivered</option></select></label>
+<label>Passcode<input name="passcode" type="password" required></label><button class="primary">Update status</button></form></details>
+</main>
+<footer><img class="logo" src="assets/flowguard-logo.png" alt="FlowGuard Logo"> <b class="word">FLOW<i>GUARD</i></b> Community Water &amp; Flood Watch</footer>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="app.js"></script></body></html>
